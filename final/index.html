@@ -112,12 +112,21 @@
                 scrollzoom: false // disable scroll zoom
             });
             map.addControl(
-                new mapboxgl.NavigationControl(), // zoom pan
+                new mapboxgl.NavigationControl(), // zoom and compass
                 'top-right'
             )
             map.addControl(
-                new mapboxgl.ScaleControl({maxWidth: 100, unit: 'imperial'}),
+                new mapboxgl.ScaleControl({maxWidth: 100, unit: 'imperial'}), // scale
                 'bottom-left'
+            )
+            // locates the user and moves the map to their location
+            map.addControl(
+                new mapboxgl.GeolocateControl({
+                    positionOptions: {enableHighAccuracy: true},
+                    trackUserLocation: false,
+                    showUserLocation: true
+                }),
+                'top-right'
             )
             map.scrollZoom.disable()
             map.dragRotate.disable()
