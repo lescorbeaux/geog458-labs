@@ -1,4 +1,3 @@
-// Lab 7: Write your geographic story here.
 // Configuration structure inspired by https://github.com/mapbox/storytelling
 var config = {
     accessToken: 'pk.eyJ1IjoianlhbmcxMjAiLCJhIjoiY211enVzaHdoMDB3NDJ4b3ppYjQxMmpheSJ9.GYRscFDXc97_IWa1Cf9skg', // Use your own public pk. token.
@@ -10,8 +9,7 @@ var config = {
     title: 'Mapping America\'s Public Libraries',
     subtitle: 'Mapping Access, Opportunities, and Community Connections Across the United States.',
     byline: 'Margaret Yang · GEOG 458 · Final Project',
-    footer: 'Margaret Yang | GEOG 458 | ',
-    // The Seattle coordinates below are examples. Replace them for your own story.
+    footer: 'Margaret Yang | GEOG 458 | <a href="https://www.imls.gov/research-evaluation/surveys/public-libraries-survey-pls" target="_blank">Public Libraries Survey</a>',
     chapters: [
         {
             id: 'chapter1_intro',
@@ -42,8 +40,8 @@ var config = {
             label: '1.1',
             alignment: 'left',
             title: '1.1 National and State-level Distribution',
-            //image: './images/Jim_Morisson_Tomb.jpg',
-            //imageAlt: 'Jim Morrison\'s Grave with flowers and tributes',
+            image: '',
+            imageAlt: '',
             description: 'Public libraries are widely distributed across the United States, although the number of library locations varies by state. California has the highest number of public libraies (1,120), followed by New York (1,053), and Texas (869). Several Midwestern states, including Iowa, Illinois, Michigan, and Ohio, also have a relatively high number of public libraries. In contrast, Delaware has the lowest number among all the states, with only 33 public libraries, and D.C. has 27.\nHowever, states with more public libraries do not necessarily provide greater library availability to their residents. To better understand the geographic differences in library access, the following section explores the number of public libraries relative to each state\'s population.',
             location: {
                 center: [-98.5795, 39.8283],
@@ -128,7 +126,7 @@ var config = {
             images: [
                 './data_process/library_size.png', './data_process/library_hours.png'
             ],
-            imageAlt: '',
+            imageAlt: 'Top bar chart showing median library size by community type. Lower bar chart showing median library opening hours per week by community type.',
             description: 'Although rural libraries account for the largest proportion of public library outlets in the United States, they tend to have smaller physical spaces and shorter opening hours compared to libraries in othe rtypes of communities.\nSuburban and city libraries have similar median sizes of approximately 13,570 and 13,300 square feet. Respectively, while rural libraries have a median size of only 3,200 square feet. A similar pattern can be observed in weekly opening hours. Suburban and city libraries have similar median sizes of approximately 13,570 and 13,300 square feet, while rural libraries have a median size of only 3,200 square feet. A similar pattern can be observed in weekly opening hours. Suburban libraries typically open around 52 hours per week, compared to only 34 hours for rural libraries.\nThese differences suggest that a greater number of library outlets does not necessarily translate into greater service capacity. While rural libraries are widely distributed across the country, their smaller physical spaces and shorter opening hours may limit the resources and services available to local communities.',
             location: {
                 center: [-98.5795, 39.8283],
@@ -146,7 +144,7 @@ var config = {
             alignment: 'left',
             title: '3.1 Digital Resources and Internet Access',
             image: './data_process/comp_usage.png',
-            imageAlt: '',
+            imageAlt: 'A horizontal bar chart showing top 10 states and dc of omputer usage.',
             description: 'Beyond providing physcial spaces and traditional reading materials, public libraries also play an important role in providing digital resources and technology access to their communities.\nThe map presents the availability of public internet computers per 100k residents. DC has the highest availability (142.40), followed by Iowa (136.73), and Wyoming (131.38). Similar to the geographic pattern observed in Section 1.2, several states in Midwest and Great Plains have relatively high resource avilability after adjusting for population. In contrast, Pennsylvania, Hawaii, and Texas has the lowest number of public internet computers per capita.\nHowever, higher resource availability does not necessarily correspond to higher utilization. DC leads in both computer availability and usage, while Nevada ranks among the five lowest in availability but the five highest in computer usgae per capita. This comparison suggests that some communities may experience greater demand relative to their available digital resources.',
             location: {
                 center: [-98.5795, 39.8283],
@@ -174,7 +172,7 @@ var config = {
             alignment: 'center',
             title: '3.2 Educational Programs and Community Engagement',
             image: './data_process/program_atten.png',
-            imageAlt: '',
+            imageAlt: 'A side-by-side bar chart comparing educational program counts and attendance percentage.',
             description: 'Public libraries also serve as educational and community spaces by offering a variety of programs targeting different age groups. The chart compares the distribution of program sessions and attendance across five target audiences.\nAlthough adult programs account for the largest proportion of program offerings (32.57%), they represent only 19/89% of total attendance. In contrast, programs targeting children aged 0-11 collectively account for 48.17% of program offerings and 56.34% of attendance, highlighting the important role of public libraries in childhood education and developement.\nAnother interesting findings is that general audience programs account for only 9.23% of program offerings, but attract 17.69% of total attendance. Young adult programs have the lowest share of attendance (6.08%).\nThe difference between program offerings and attendance provide a better understanding of how communities engage with public library services. These patterns may help inform future program planning and resource allocation, allowing public libraries to better respond to the educational and social needs of different communities.',
             location: {
                 center: [-98.5795, 39.8283],
@@ -192,7 +190,7 @@ var config = {
             alignment: 'center',
             title: '4.1 Sources of Financial Support',
             image: './data_process/fund_source.png',
-            imageAlt: '',
+            imageAlt: 'A pie chart showing sources of financial support received, local government has highest share of revenue supported.',
             description: 'Financial support is essential for public libraries to maintain their facilities, provide resources, and offer educational and community services. In FY2024, public libraries in the dataset received approximately $17.81 billion in operating revenue from various sources.\nLocal governments contributed the largest proportion of operating revenue (85.61%), followed by other sources (7.30%), and state governments (6.60%). Federal government funding accounted for only 0.49% of total operating revenue.\nThe reliance on local government funding raises questions about how differences in local economic conditions and government budgets may influence the financial resources available to public libraries. This may contribute to geographic disparities in the resources and services that libraries are able to provide to their communities.',
             location: {
                 center: [-98.5795, 39.8283],
@@ -238,7 +236,7 @@ var config = {
             alignment: 'center',
             title: '4.3 Relationship Between Funding and Library Usage',
             image: './data_process/r_fund_usage.png',
-            imageAlt: '',
+            imageAlt: 'A scatterplot showing positive relationship between government funding and library usage.',
             description: 'The scatterplot reveals a strong positive correlation (r = 0.726) between public library operating revenue per capita and annual library visits per capita. States with greater financial resources generally experience more library visits, highlighting the importance of financial support in sustaining public library services and community engagement.\nInterestingly, Vermont has the second-highest annual library visits per capita despite receiving considerably less operating revenue per capita than Colorado. Vermont and Iowa, which have relatively high levels of library visits, also rank among the states with the highest library availability per capita which is discussed in Chapter 1.\nThese findings highlight the importance of considering both financial resources and geographic accessibility when evaluating public library usage. Financial support, accessible facilities, and services that respond to community needs are all important components of a well-functioning pubic library system.',
             location: {
                 center: [-98.5795, 39.8283],
