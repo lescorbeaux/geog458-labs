@@ -128,9 +128,11 @@
                 }),
                 'top-right'
             )
+            // Not scrolling basemap when scrolling chapter cards
             map.scrollZoom.disable()
             map.dragRotate.disable()
             map.touchZoomRotate.disable()
+
             if (config.showMarkers) {
                 marker = new mapboxgl.Marker({ color: config.markerColor })
                     .setLngLat(config.chapters[0].location.center)
@@ -341,19 +343,19 @@
                 // Update legend based on active chapter
                 function updateLegend(chapter){
                     const legend = document.getElementById('legend');
-                    legend.innerHTML = '';
+                    legend.innerHTML = ''; // Clear the previous chapter's legend
                     if (!chapter.legend) {
-                        legend.hidden = true;
+                        legend.hidden = true; // Hide if chapter has no legend defined
                         return;
                     }
                     legend.hidden = false;
                     
-                    // Legend title
+                    // Create the legend title
                     const title = document.createElement('h4');
                     title.textContent = chapter.legend.title;
                     legend.appendChild(title);
 
-                    // Legend items
+                    // Generate legend items using colos and labels from config
                     chapter.legend.items.forEach(item => {
                         const row = document.createElement('div');
                         row.className = 'legend-item';
@@ -365,7 +367,7 @@
                         const label = document.createElement('span');
                         label.textContent = item.label;
 
-                        row.append(color, label);
+                        row.append(color, label); // combine color and label into a legend row
                         legend.appendChild(row);
                     });
                 }
