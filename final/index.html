@@ -3,13 +3,14 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Lab 7 | Geographic Story</title>
+    <title>US Public Libraries</title>
     <script src="https://api.mapbox.com/mapbox-gl-js/v3.8.0/mapbox-gl.js"></script>
     <link href="https://api.mapbox.com/mapbox-gl-js/v3.8.0/mapbox-gl.css" rel="stylesheet">
     <link href="./style.css" rel="stylesheet">
 </head>
 <body>
     <div id="map" aria-label="Map for the geographic story"></div>
+    <div id="legend" hidden></div>
     <nav id="chapter-nav" aria-label="Story chapters"></nav>
     <p id="map-status" role="status">Loading the map…</p>
     <main id="story">
@@ -73,7 +74,7 @@
                 image.loading = 'lazy';
                 card.appendChild(image);
             }
-            // multiple images
+            // Allow multiple images added into single card
             if (chapter.images) {
                 chapter.images.forEach(function(src) {
                     const img = document.createElement('img')
@@ -103,6 +104,7 @@
             if (!window.mapboxgl) throw new Error('Mapbox script unavailable');
             mapboxgl.accessToken = config.accessToken;
             map = new mapboxgl.Map({
+                projection: 'albers',
                 container: 'map',
                 style: config.style,
                 ...config.chapters[0].location,
@@ -110,8 +112,12 @@
                 scrollzoom: false // disable scroll zoom
             });
             map.addControl(
-                new mapboxgl.NavigationControl(),
+                new mapboxgl.NavigationControl(), // zoom pan
                 'top-right'
+            )
+            map.addControl(
+                new mapboxgl.ScaleControl({maxWidth: 100, unit: 'imperial'}),
+                'bottom-left'
             )
             map.scrollZoom.disable()
             map.dragRotate.disable()
@@ -322,6 +328,38 @@
                     if (chapter.mapAnimation === 'easeTo') map.easeTo(options);
                     else map.flyTo(options);
                 }
+                
+                // Update legend based on active chapter
+                function updateLegend(chapter){
+                    const legend = document.getElementById('legend');
+                    legend.innerHTML = '';
+                    if (!chapter.legend) {
+                        legend.hidden = true;
+                        return;
+                    }
+                    legend.hidden = false;
+                    
+                    // Legend title
+                    const title = document.createElement('h4');
+                    title.textContent = chapter.legend.title;
+                    legend.appendChild(title);
+
+                    // Legend items
+                    chapter.legend.items.forEach(item => {
+                        const row = document.createElement('div');
+                        row.className = 'legend-item';
+
+                        const color = document.createElement('span');
+                        color.className = 'legend-color';
+                        color.style.background = item.color;
+
+                        const label = document.createElement('span');
+                        label.textContent = item.label;
+
+                        row.append(color, label);
+                        legend.appendChild(row);
+                    });
+                }
 
                 function activateChapter(index, immediately = false) {
                     if (index === activeIndex) return;
@@ -335,6 +373,7 @@
                         else link.removeAttribute('aria-current');
                     });
                     (config.chapters[index].onChapterEnter || []).forEach(setLayerOpacity);
+                    updateLegend(config.chapters[index]);
                     moveMap(index, immediately);
                 }
 

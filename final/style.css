@@ -55,3 +55,8 @@ h2 { font-size: 1.4rem; line-height: 1.4; letter-spacing: -.02em; }
 .intro,
 #footer,
 #chapter-nav{pointer-events: auto;}
+#legend{position: fixed; bottom: 35px; right:20px; z-index: 3; background: #fffdf7; padding: 15px 18px; border-radius: 6px; box-shadow: 0 4px 20px #153c3720; font-size: 0.75rem; pointer-events: none;}
+#legend h4{margin: 0 0 10px; font-size: 0.85rem;}
+.legend-item{display: flex; align-items: center; gap: 8px; margin: 6px 0;}
+.legend-color{width: 18px; height: 12px; display: inline-block;}
+#legend[hidden]{display: none}

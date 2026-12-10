@@ -18,8 +18,8 @@ var config = {
             label: 'Chapter 1',
             alignment: 'left', // left, right, center, or full
             title: 'Geographic Distribution of Public Libraries',
-            //image: './images/Entrée_principale_Cimetière_Père_Lachaise.jpg', // Optional local path, e.g. ./images/context.jpg
-            //imageAlt: 'Main entrance of Père Lachaise Cemetery', // Describe the image when you add one.
+            image: '', // Optional local path, e.g. ./images/context.jpg
+            imageAlt: '', // Describe the image when you add one.
             description: 'Public libraries form an extensive network of information, educational and community resources across the United States. They serve from large metropolitan areas to small rural communities, and their geographic distribution reflects different population patterns and community needs. This chapter explores where public libraries are located, how their availability varies relative to population, and how individual library systems serve their surrounding communities.',
             location: {
                 center: [-98.5795, 39.8283], // [longitude, latitude]
@@ -29,7 +29,13 @@ var config = {
             },
             mapAnimation: 'flyTo', // flyTo, easeTo, or jumpTo (Step 2)
             onChapterEnter: [{layer: 'outlet-points', opacity: 0.8}],
-            onChapterExit: [{layer: 'outlet-points', opacity: 0}]
+            onChapterExit: [{layer: 'outlet-points', opacity: 0}],
+            legend: {
+                title: 'Public Library Locations',
+                items: [
+                    {color: '#8f8355', label: 'Public Library Outlet'}
+                ]
+            }
         },
         {
             id: 'chapter1_1',
@@ -47,15 +53,25 @@ var config = {
             },
             mapAnimation: 'flyTo',
             onChapterEnter: [{layer: 'state-choropleth', opacity: 0.8}], 
-            onChapterExit: [{layer: 'state-choropleth', opacity: 0}]
+            onChapterExit: [{layer: 'state-choropleth', opacity: 0}],
+            legend: {
+                title: 'Number of Public Libraries',
+                items: [
+                    {color: '#f3e5df', label: '< 124'},
+                    {color: '#ddb7b4', label: '124 - 286'},
+                    {color: '#b98086', label: '287 - 458'},
+                    {color: '#803d46', label: '459 - 773'},
+                    {color: '#4d1c29', label: '≥ 774'}
+                ]
+            }
         },
         {
             id: 'chapter1_2',
             label: '1.2',
             alignment: 'left',
             title: '1.2 Public Library availability to Population',
-            //image: './images/Oscar_Wilde_Tomb.jpg',
-            //imageAlt: 'Oscar Wilde\'s Grave with a winged sculpture and lipstick kisses',
+            image: '',
+            imageAlt: '',
             description: 'When taking population into account, the geographic distribution of public library availability presents a different pattern. Vermont has the highest number of public libraries per 100k residents (26.21), followed by Iowa (17.31) and Maine (17.01). States in the Great Plains generally have higher library availability. \nIn contrast, California and Texas, which previously had the highest number in public libraries, have only 2.84 and 2.78 libraries per 100k residents respectively. Florida has the lowest ratio, with 2.30 libraries per 100k residents. \nThese differences really highlight the importance of considering population when examining the distribution of public library services. However, higher availability per capita does not necessarily indicate better geographic accessibility, in which travel distances and population distribution may also influence residents\'s access to public libraries.',
             location: {
                 center: [-98.5795, 39.8283],
@@ -65,15 +81,25 @@ var config = {
             },
             mapAnimation: 'flyTo',
             onChapterEnter: [{layer: 'state-pop-choropleth', opacity: 0.8}],
-            onChapterExit: [{layer: 'state-pop-choropleth', opacity: 0}]
+            onChapterExit: [{layer: 'state-pop-choropleth', opacity: 0}],
+            legend: {
+                title: 'Libraries per 100k Residents',
+                items: [
+                    {color: '#f3e5df', label: '< 4.962'},
+                    {color: '#ddb7b4', label: '4.962 - < 7.795'},
+                    {color: '#b98086', label: '7.794 - < 13.302'},
+                    {color: '#803d46', label: '13.302 - < 17.307'},
+                    {color: '#4d1c29', label: '≥ 17.307'}
+                ]
+            }
         },
         {
             id: 'chapter2_1',
             label: '2.1', 
-            alignment: 'right',
+            alignment: 'left',
             title: '2.1 Distribution Across Different Geographic Regions',
-            //image: './images/Edith_Piaf_Tomb.jpg',
-            //imageAlt: 'Édith Piaf\'s Grave with flowers',
+            image: '',
+            imageAlt: '',
             description: 'Public libraries are classfied into four geographic categories based on population size and proximity to urban areas: city, suburban, town, and rural. City libraries are located within urban centers, while suburban libraries are located in surrounding urbanized areas. Town libraries serve smaller urban communities outside larger urban areas, whereas rural libraries are located outside urban areas.\nAmong the 16,522 public library outlets, rural libraries account for the largest proportion (43.26%), followed by suburban libraries (24.76%), city libraries (17.38%), and town libraries (14.60%). From the map, city and suburban libraries are concentrated around major metropolitan areas, while rural libraries are more widely distributed, especially across the midwest and northeastern regions.\nAlthough rural libraries account for the largest proportion of library outlets, this does not necessarily indicate greater access to library services. The following section examines how library sizes and opening hours vary across these four geographic categories.',
             location: {
                 center: [-98.5795, 39.8283],
@@ -83,18 +109,26 @@ var config = {
             },
             mapAnimation: 'flyTo',
             onChapterEnter: [{layer: 'locale-points', opacity: 0.8}],
-            onChapterExit: [{layer: 'locale-points', opacity: 0}]
-
+            onChapterExit: [{layer: 'locale-points', opacity: 0}],
+            legend: {
+                title: 'Library by Community Type',
+                items: [
+                    {color: '#803d46', label: 'City'},
+                    {color: '#c29452', label: 'Suburban'},
+                    {color: '#567c8d', label: 'Town'},
+                    {color: '#64816a', label: 'Rural'}
+                ]
+            }
         },
         {
             id: 'chapter2_2',
             label: '2.2',
-            alignment: 'right',
+            alignment: 'center',
             title: '2.2 Comparison of Opening Hours and Library Sizes',
             images: [
                 './data_process/library_size.png', './data_process/library_hours.png'
             ],
-            //imageAlt: 'Frédéric Chopin\'s Grave with a statue of Euterpe, the muse of music',
+            imageAlt: '',
             description: 'Although rural libraries account for the largest proportion of public library outlets in the United States, they tend to have smaller physical spaces and shorter opening hours compared to libraries in othe rtypes of communities.\nSuburban and city libraries have similar median sizes of approximately 13,570 and 13,300 square feet. Respectively, while rural libraries have a median size of only 3,200 square feet. A similar pattern can be observed in weekly opening hours. Suburban and city libraries have similar median sizes of approximately 13,570 and 13,300 square feet, while rural libraries have a median size of only 3,200 square feet. A similar pattern can be observed in weekly opening hours. Suburban libraries typically open around 52 hours per week, compared to only 34 hours for rural libraries.\nThese differences suggest that a greater number of library outlets does not necessarily translate into greater service capacity. While rural libraries are widely distributed across the country, their smaller physical spaces and shorter opening hours may limit the resources and services available to local communities.',
             location: {
                 center: [-98.5795, 39.8283],
@@ -104,7 +138,7 @@ var config = {
             },
             mapAnimation: 'flyTo',
             onChapterEnter: [{layer: 'locale-points', opacity: 0.8}],
-            onChapterExit: [{layer: 'locale-points', opacity: 0}]
+            onChapterExit: [{layer: 'locale-points', opacity: 0}],
         },
         {
             id: 'chapter3_1',
@@ -122,12 +156,22 @@ var config = {
             },
             mapAnimation: 'flyTo',
             onChapterEnter: [{layer: 'digital-choropleth', opacity: 0.8}],
-            onChapterExit: [{layer: 'digital-choropleth', opacity: 0}]
+            onChapterExit: [{layer: 'digital-choropleth', opacity: 0}],
+            legend: {
+                title: 'Public Computers per 100k Residents',
+                items: [
+                    {color: '#e8eff2', label: '< 53.234'},
+                    {color: '#c2d4dd', label: '53.234 - < 75.432'},
+                    {color: '#91afbf', label: '75.432 - < 89.223'},
+                    {color: '#567c8d', label: '89.223 - < 110.486'},
+                    {color: '#2d5965', label: '≥ 110.486'}
+                ]
+            }
         },
         {
             id: 'chapter3_2',
             label: '3,2',
-            alignment: 'left',
+            alignment: 'center',
             title: '3.2 Educational Programs and Community Engagement',
             image: './data_process/program_atten.png',
             imageAlt: '',
@@ -176,7 +220,17 @@ var config = {
             },
             mapAnimation: 'flyTo',
             onChapterEnter: [{layer: 'fund-choropleth', opacity: 0.8}],
-            onChapterExit: [{layer: 'fund-choropleth', opacity: 0}]
+            onChapterExit: [{layer: 'fund-choropleth', opacity: 0}],
+            legend: {
+                title: 'Operating Revenue per Capita $',
+                items: [
+                    {color: '#eaf0e8', label: '< 29.276'},
+                    {color: '#cddbc9', label: '29.276 - < 46.443'},
+                    {color: '#a3b6a0', label: '46.443 - < 66.797'},
+                    {color: '#64816a', label: '66.797 - < 87.204'},
+                    {color: '#354f3b', label: '≥ 87.204'}
+                ]
+            }
         },
         {
             id: 'chapter4_3',
