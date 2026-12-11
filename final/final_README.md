@@ -24,10 +24,19 @@ I also use state [boundary](https://www.census.gov/geographies/mapping-files/tim
 ## 5 Workflow
 The workflow of this project can be biriefly explained to three stages: data cleaning, spatial visualization and statistical analysis, and web-based visualization.
 
-First, data cleaning was conducted in Python using Jupyter Notebook. The original datasets were cleaned by filtering out irrelevant records, missing and invalent values, and selecting relevant attributes according to the research questions for each chapter.
+First, data cleaning was conducted in Python using Jupyter Notebook. The original datasets were cleaned by filtering out irrelevant records, missing and invalid values, and selecting relevant attributes according to the research questions for each chapter.
 
 Next, I used Pandas and GeoPandas to conduct sptial and statistical analyses.Library data were added at the state level and normalized by population to allow more consistent geographic comparisons. I used Natural Breaks classifications to classify values for choropleth maps. I then exported to GeoJSON files for map layers. I used Matplotlib to generate supplementary charts to visalize statistical distributions, comparisons and relationships, and exported to png files.
 
 Finally, the interactive StoryMap was developed using Mapbox GL JS, Html, CSS, and JavaScript, based on Lab 7. I configured map layers, camera positions and layer opacity for indiviudal chapters to support the storyline. I also added legends that correspond to the displayed map layers, made features displaying multiple images within individual chapters, and used the previous generated PNG charts to provide additional statistical context throughout the storyline.
 
+# 6 Reflection and Future Improvements
+Throughout the development of this project, I gained huge experience on how to transform large datasets into an interactive geographic narrative. One of the major challenges was determining which attributes and analytical methods would best address each research questions while maintaining a logical connection between chapters, given the huge numbers of attributes in both datasets.
 
+Although the current project provides an overview of public libraries across the United States, there are still some limitations. For example, the number of libraries per capita does not necessarily reflect their physical accessibility. Much of the analysis was also conducted at the state level, which may overlook geographic differences within individual states.
+
+After receiving feedback from my peers and friends, I realized that there are many direction in which this project could be further developed. One possible improvement would be to conduct buffer analysis around library locations to estimate the population within a certain distance of public libraries and assess accessibility. I would also like to further investigate the relationship between financial resources and library usage across different community types, exploring whether expanding library networks or increasing financial support for existing libraries could better address community needs.
+
+Another interesting aspect is to incoporate socioeconomic datasets, such as education levels, unemployment rates, and crime data. This suggestion made me to think beyond the availability and usage of library resources and consider how public libraries respond to different social and economic needs within their communities. I would be interested in exploring whether the geographic distribution of library resources matches with the needs of underserved populations.
+
+This project is a foundation for further exploration of relationship between public libraries and community well-being.
