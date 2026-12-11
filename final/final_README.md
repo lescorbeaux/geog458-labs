@@ -29,3 +29,5 @@ First, data cleaning was conducted in Python using Jupyter Notebook. The origina
 Next, I used Pandas and GeoPandas to conduct sptial and statistical analyses.Library data were added at the state level and normalized by population to allow more consistent geographic comparisons. I used Natural Breaks classifications to classify values for choropleth maps. I then exported to GeoJSON files for map layers. I used Matplotlib to generate supplementary charts to visalize statistical distributions, comparisons and relationships, and exported to png files.
 
 Finally, the interactive StoryMap was developed using Mapbox GL JS, Html, CSS, and JavaScript, based on Lab 7. I configured map layers, camera positions and layer opacity for indiviudal chapters to support the storyline. I also added legends that correspond to the displayed map layers, made features displaying multiple images within individual chapters, and used the previous generated PNG charts to provide additional statistical context throughout the storyline.
+
+
