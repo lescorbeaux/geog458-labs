@@ -30,7 +30,7 @@ Next, I used Pandas and GeoPandas to conduct sptial and statistical analyses.Lib
 
 Finally, the interactive StoryMap was developed using Mapbox GL JS, Html, CSS, and JavaScript, based on Lab 7. I configured map layers, camera positions and layer opacity for indiviudal chapters to support the storyline. I also added legends that correspond to the displayed map layers, made features displaying multiple images within individual chapters, and used the previous generated PNG charts to provide additional statistical context throughout the storyline.
 
-# 6 Reflection and Future Improvements
+## 6 Reflection and Future Improvements
 Throughout the development of this project, I gained huge experience on how to transform large datasets into an interactive geographic narrative. One of the major challenges was determining which attributes and analytical methods would best address each research questions while maintaining a logical connection between chapters, given the huge numbers of attributes in both datasets.
 
 Although the current project provides an overview of public libraries across the United States, there are still some limitations. For example, the number of libraries per capita does not necessarily reflect their physical accessibility. Much of the analysis was also conducted at the state level, which may overlook geographic differences within individual states.
