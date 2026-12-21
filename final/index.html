@@ -167,6 +167,38 @@
                     }
                 });
 
+                // Chapter 1 - Popup
+                map.on('click', 'outlet-points', (e) => {
+
+                    if (map.getPaintProperty('outlet-points', 'circle-opacity') == 0) return;
+
+                    const feature = e.features[0];
+                    const coordinates = feature.geometry.coordinates.slice();
+
+                    new mapboxgl.Popup()
+                        .setLngLat(coordinates)
+                        .setHTML(`
+                            <strong>${feature.properties.LIBNAME}</strong><br>
+                            <strong>Type:</strong> ${feature.properties.C_OUT_TY === 'CE' ? 'Central Library': 'Branch Library'} <br>
+                            <strong>Address:</strong> ${feature.properties.ADDRESS}<br>
+                            ${feature.properties.CITY}, ${feature.properties.STABR} ${feature.properties.ZIP}<br>
+                            <strong>Telephone:</strong> ${feature.properties.PHONE}
+                        `)
+                        .addTo(map)
+
+                });
+
+                // Cursor Interaction
+                map.on('mouseenter', 'outlet-points', () => {
+                    if (map.getPaintProperty('outlet-points', 'circle-opacity') != 0) {
+                        map.getCanvas().style.cursor = 'pointer';
+                    }
+                });
+
+                map.on('mouseleave', 'outlet-points', () => {
+                    map.getCanvas().style.cursor = '';
+                });
+
                 // 1.1 - Libraries choropleth map layer
                 map.addSource('state', {
                     type: 'geojson',
