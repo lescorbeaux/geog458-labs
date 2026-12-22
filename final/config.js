@@ -265,6 +265,24 @@ var config = {
             mapAnimation: 'flyTo',
             onChapterEnter: [{layer: 'outlet-points', opacity: 0.8}],
             onChapterExit: [{layer: 'outlet-points', opacity: 0}]
+        },
+        {
+            id: 'explore',
+            label: 'Explore',
+            alignment: 'left',
+            title: 'Explore Your Local Libraries',
+            image: '',
+            imageAlt: '',
+            description: 'Now that we have explored public libraries from a national perspective, let\'s bring the story closer to home.\nUse the <strong>geolocation tool</strong> on the top right to locate yourself on the map and discover public libraries in your surrounding area. Click on individual library points to explore their names, addresses, and contact information.\nFeel free to zoom in, zoom out and drag the map to discover libraries in your own community or anywhere across the United States.',
+            location: {
+                center: [-98.5795, 39.8283],
+                zoom: 4,
+                pitch: 0,
+                bearing: 0
+            },
+            mapAnimation: 'flyTo',
+            onChapterEnter: [{layer: 'outlet-points', opacity: 0.8}],
+            onChapterExit: [{layer: 'outlet-points', opacity: 0}]
         }
     ]
 };
