@@ -113,8 +113,8 @@ var config = {
                 items: [
                     {color: '#803d46', label: 'City'},
                     {color: '#c29452', label: 'Suburban'},
-                    {color: '#567c8d', label: 'Town'},
-                    {color: '#64816a', label: 'Rural'}
+                    {color: '#55577f', label: 'Town'},
+                    {color: '#a1ad58', label: 'Rural'}
                 ]
             }
         },
